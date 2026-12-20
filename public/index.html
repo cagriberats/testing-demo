@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Kırtasiye</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="ortak.css">
+  <link rel="stylesheet" href="magaza.css">
+</head>
+<body>
+  <header class="ust">
+    <a class="marka" href="/"><img src="logo.svg" alt="" width="30" height="30">Mini Kırtasiye</a>
+    <nav><a href="/" aria-current="page">Mağaza</a><a href="/testler">Test Paneli</a></nav>
+  </header>
+  <main class="magaza">
+    <div>
+      <section class="afis">
+        <h1>Çantanı hazırla, ders başlıyor.</h1>
+        <p>Öğrencilere <b>OGRENCI10</b> koduyla %10 indirim.</p>
+      </section>
+      <h2 class="gizli">Ürünler</h2>
+      <div id="urunler" class="urunler"></div>
+    </div>
+    <aside class="sepet-kutusu">
+      <div class="sepet-ust"><h2>Sepetim</h2><button id="bosalt" class="sade">Boşalt</button></div>
+      <ul id="sepet" data-testid="sepet"></ul>
+      <div class="kargo-durumu">
+        <p id="kargo-mesaji"></p>
+        <div class="cubuk"><div id="kargo-cubugu"></div></div>
+      </div>
+      <form id="indirim-formu">
+        <label for="kod">İndirim kodu</label>
+        <div class="satir"><input id="kod" autocomplete="off" spellcheck="false"><button class="ikincil">Uygula</button></div>
+        <p id="mesaj" role="status"></p>
+      </form>
+      <dl>
+        <dt>Ara toplam</dt><dd id="ara"></dd>
+        <dt>İndirim</dt><dd id="indirim"></dd>
+        <dt>Kargo</dt><dd id="kargo"></dd>
+        <dt class="toplam">Toplam</dt><dd class="toplam" id="toplam" data-testid="toplam">0,00 TL</dd>
+      </dl>
+    </aside>
+  </main>
+  <script type="module" src="magaza.js"></script>
+</body>
+</html>

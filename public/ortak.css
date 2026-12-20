@@ -1,0 +1,45 @@
+/* İki sayfanın ortak renkleri, yazı tipleri ve üst çubuğu */
+@font-face { font-family: Baslik; src: url(fonts/bricolage-grotesque-latin-wght-normal.woff2); font-weight: 200 800; }
+@font-face { font-family: Baslik; src: url(fonts/bricolage-grotesque-latin-ext-wght-normal.woff2); font-weight: 200 800; unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1E9F, U+20A0-20AB; }
+@font-face { font-family: Metin; src: url(fonts/figtree-latin-wght-normal.woff2); font-weight: 300 900; }
+@font-face { font-family: Metin; src: url(fonts/figtree-latin-ext-wght-normal.woff2); font-weight: 300 900; unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1E9F, U+20A0-20AB; }
+
+:root {
+  --murekkep: #1b2a6b;
+  --murekkep-koyu: #121d4d;
+  --sari: #ffcf33;
+  --zemin: #f1f4fa;
+  --yazi: #1d2333;
+  --soluk: #566077;
+  --cizgi: #d5dbe9;
+  --yesil: #0d7a55;
+  --yesil-acik: #e3f5ed;
+  --kirmizi: #c22d36;
+  --kirmizi-acik: #fdecec;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font: 17px/1.5 Metin, "Segoe UI", sans-serif; color: var(--yazi); background: var(--zemin); }
+h1, h2, h3 { font-family: Baslik, "Segoe UI", sans-serif; line-height: 1.12; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+main { max-width: 1280px; margin: 0 auto; padding: 28px 24px 64px; }
+
+.ust { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 0 24px; background: #fff; border-bottom: 1px solid var(--cizgi); }
+.marka { display: flex; align-items: center; gap: 10px; font: 700 20px Baslik, sans-serif; color: var(--murekkep); text-decoration: none; white-space: nowrap; }
+.ust nav { display: flex; gap: 24px; }
+.ust nav a { padding: 18px 0 15px; color: var(--soluk); text-decoration: none; border-bottom: 3px solid transparent; font-weight: 500; white-space: nowrap; }
+.ust nav a:hover { color: var(--murekkep); }
+.ust nav a[aria-current] { color: var(--murekkep); border-color: var(--sari); }
+
+button { font: 600 16px Metin, sans-serif; padding: 10px 16px; border: 1.5px solid var(--murekkep); border-radius: 9px; background: var(--murekkep); color: #fff; cursor: pointer; transition: background .15s; }
+button:hover:not(:disabled) { background: var(--murekkep-koyu); }
+button.ikincil { background: #fff; color: var(--murekkep); }
+button.ikincil:hover:not(:disabled) { background: #e8ecf8; }
+button.sade { border: 0; padding: 4px 0; background: none; color: var(--soluk); text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
+button.sade:hover:not(:disabled) { background: none; color: var(--murekkep); }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 3px solid #6f8cf0; outline-offset: 2px; }
+.satir { display: flex; gap: 8px; align-items: center; }
+.gizli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 480px) { .marka { font-size: 0; } main { padding-inline: 16px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

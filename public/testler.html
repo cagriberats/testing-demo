@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test Paneli · Mini Kırtasiye</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="ortak.css">
+  <link rel="stylesheet" href="testler.css">
+</head>
+<body>
+  <header class="ust">
+    <a class="marka" href="/"><img src="logo.svg" alt="" width="30" height="30">Mini Kırtasiye</a>
+    <nav><a href="/">Mağaza</a><a href="/testler" aria-current="page">Test Paneli</a></nav>
+  </header>
+  <div class="sekmeler" role="tablist" aria-label="Test türleri"></div>
+  <main></main>
+
+  <!-- Unit, Integration ve E2E sayfalarının ortak kalıbı -->
+  <template id="tur-sablonu">
+    <section class="sayfa" role="tabpanel">
+      <div class="giris">
+        <div><h1></h1><p class="ozet"></p></div>
+        <p class="arac"></p>
+      </div>
+      <div class="sema"></div>
+      <ol class="adimlar"></ol>
+      <label class="onay" hidden><input type="checkbox" checked> Edge penceresini aç ve yavaş çalıştır</label>
+      <div class="denemeler"></div>
+      <button class="sade dosya-ac">Test dosyasının tamamını göster</button>
+    </section>
+  </template>
+
+  <template id="deneme-sablonu">
+    <section class="deneme">
+      <h2></h2>
+      <p class="deneme-aciklama"></p>
+      <pre class="kod-satiri"></pre>
+      <button class="calistir"></button>
+      <p class="durum" role="status"></p>
+      <ul class="sonuclar"></ul>
+      <details class="terminal" hidden><summary>Terminal çıktısı</summary><pre></pre></details>
+    </section>
+  </template>
+
+  <template id="karsilastirma-sablonu">
+    <section class="sayfa" role="tabpanel">
+      <div class="giris">
+        <div>
+          <h1>Hangi test hangi hatayı yakalar?</h1>
+          <p class="ozet">Kodu üç farklı yerden bozup her seferinde üç test türünü de çalıştırır.</p>
+        </div>
+        <button id="tablo-calistir">Tabloyu doldur</button>
+      </div>
+      <div class="tablo-kap">
+        <table>
+          <thead><tr><th scope="col">Kodun durumu</th><th scope="col">Unit</th><th scope="col">Integration</th><th scope="col">End-to-End</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p id="tablo-durum" class="durum" role="status"></p>
+    </section>
+  </template>
+
+  <dialog id="pencere">
+    <div class="pencere-ust"><strong id="pencere-baslik"></strong><button class="ikincil" id="kapat">Kapat</button></div>
+    <div id="pencere-icerik"></div>
+  </dialog>
+  <script type="module" src="testler.js"></script>
+</body>
+</html>
